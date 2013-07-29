@@ -26,26 +26,19 @@ To help you calculate percentages based on pixels and a standard web width of 96
 
 ```
 
-### em
+### Em Calculator `em`
+Simply writing ems while allowing you to think in more straightforward px values
+* **Why** I don't think in ems. Do you?
+* **Note:** Ems calculated using the document base; override by providing optional second value
+* **Ref:** [Bourbon.io](http://bourbon.io/docs/#px-to-em)
 
-// Em Calculator
-// ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
-// FOR: Simply writing ems while allowing you to think in more straightforward px values
-// WHY: I don't think in ems. Do you?
-// NOTE: Ems calculated using the document base; override by providing optional second value
-// REF: http://bourbon.io/docs/#px-to-em
-// USE: em(12);
-
-@function em($pxval, $base: 13) {
-  @if not unitless($pxval) {
-      $pxval: strip-units($pxval);
-  }
-  @if not unitless($base) {
-      $base: strip-units($base);
-  }
-  @return #{($pxval/$base)}em;
+```
+.section-h2 {
+	font-size:em(20);
 }
+```
 
+### Responsive Images `resp-img`
 // Responsive Images
 // ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
 // FOR: Setting the default properties of a responsive image
@@ -184,13 +177,13 @@ To help you calculate percentages based on pixels and a standard web width of 96
 // ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
 // FOR: Making blacks and whties when you need em
 // USE: color: black(40);
-@mixin black($amt : 50){
+@function black($amt : 50){
 	$pct = $amt / 100;
 	$pct = 1 - $pct;
 	@return rgb(255 * $pct, 255 * $pct, 255*$pct);
 }
 
-@mixin white($amt : 50){
+@function white($amt : 50){
 	$pct = $amt / 100;
 	@return rgb(255 * $pct, 255 * $pct, 255*$pct);
 }
