@@ -1,3 +1,3 @@
 * **[[Functions]]**
- * [[Calculators]](Functions#Calculators)
+ * [Calculators](Functions#Calculators)
 * [[Layout]]
