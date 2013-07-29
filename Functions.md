@@ -1,4 +1,6 @@
-### resp
+## Calculators
+
+### Responsive Calculator `resp`
 To help you calculate percentages based on pixels and a standard web width of 960px (though you can set your own)
 
 #### Usage:
@@ -26,11 +28,13 @@ To help you calculate percentages based on pixels and a standard web width of 96
 
 ```
 
-### Em Calculator `em`
+### Ems Calculator `em`
 Simply writing ems while allowing you to think in more straightforward px values
-* **Why** I don't think in ems. Do you?
-* **Note:** Ems calculated using the document base; override by providing optional second value
-* **Ref:** [Bourbon.io](http://bourbon.io/docs/#px-to-em)
+**Why** I don't think in ems. Do you?
+ 
+**Note:** Ems calculated using the document base; override by providing optional second value
+
+**Ref:** [Bourbon.io](http://bourbon.io/docs/#px-to-em)
 
 ```
 .section-h2 {
@@ -38,16 +42,30 @@ Simply writing ems while allowing you to think in more straightforward px values
 }
 ```
 
+* * * 
+
+## Helpers
+
 ### Responsive Images `resp-img`
-// Responsive Images
-// ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
-// FOR: Setting the default properties of a responsive image
-// WHY: It's repetitive. Saves re-writing of multiple rules.
-// USE: @include resp-img;
-@mixin resp-img {
+** FOR** Setting the default properties of a responsive image
+
+** WHY** It's repetitive. Saves re-writing of multiple rules.
+##### SASS
+```
+.hero-image {
+	@include resp-img;
+}
+```
+
+##### CSS Output
+```
+.hero-image {
 	width: 100%;
 	max-width: 100%; 
 }
+```
+
+## Colors
 
 // Content
 // ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
@@ -151,6 +169,28 @@ Simply writing ems while allowing you to think in more straightforward px values
     }
   }
 }
+
+### Colors
+
+#### tint
+
+#### shade
+
+#### white
+
+```
+.background {
+	color:white(60);
+}
+```
+
+#### black
+
+```
+.body-text {
+	color:black(90);
+}
+```
 
 
 // Tint & Shade 
@@ -382,38 +422,6 @@ Simply writing ems while allowing you to think in more straightforward px values
 } // svg
 
 
-// RGBA Background Fallback Pattern
-// ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
-// FOR: Setting safe fallbacks for RGBA background colors (black & white only)
-// WHY: Saves time and typing; guaranteed to work across devices 
-// USE: @include bg(.5, black);
-
-@mixin bg($color: white, $alpha: .1) {
-	// Turn decimal into whole number
-	$a-integer: $alpha * 100;
-
-
-	@if $color == transparent {
-		background-color: transparent;
-		.no-rgba & {
-			background-color: transparent;
-		}
-	}
-	@else {
-		background-color: $color;
-
-		@if $color == white {
-			background-color: rgba(255,255,255,$alpha);
-		}
-		@else {
-			background-color: rgba(0,0,0,$alpha);
-		}
-
-		.no-rgba & {
-			background: transparent image-url('_bg/#{$color}-#{$a-integer}.png') 50% 50% repeat;
-		}
-	}
-}
 
 
 // FOUT: Flash of Unstyled Type
