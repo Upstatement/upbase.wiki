@@ -23,4 +23,9 @@
 - Inventory of the design
 - Document the process
 
+### Testing + Deployment
+- Checklist: show the client
+- Checklist: WordPress (queries? is caching on? PHP version?)
+- Checklist: details
+
 ## Yeoman
