@@ -1,0 +1,5 @@
+- Create test document
+- Process for changing and pull request
+ - Testing
+- Remove stuff that shouldn't be in there
+- Versioning
