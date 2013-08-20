@@ -20,7 +20,7 @@
 
 ### Styleguides
 - It's a bonus
+- Inventory of the design
 - Document the process
-- 
 
-### Yeoman
+## Yeoman
