@@ -3,3 +3,24 @@
  - Testing
 - Remove stuff that shouldn't be in there
 - Versioning
+
+### Workspace consistency and deployment
+- WordPress type project
+- Front-end templating
+ - Dynamic content
+ - Checklist
+- upbase.js
+- Scratch pad
+
+### Patterns
+- Managing patterns with Gists
+- Sample tease, sample forms, sample tabs, etc.
+- Scrolling headers
+- Cookbook "Are you trying to fix a header"?
+
+### Styleguides
+- It's a bonus
+- Document the process
+- 
+
+### Yeoman
