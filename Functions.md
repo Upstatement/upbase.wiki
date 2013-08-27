@@ -1,12 +1,9 @@
 ## Calculators
 
-### Responsive Calculator `resp($target, $context)`
+### Responsive Calculator
 To help you calculate percentages based on pixels and a standard web width of 960px (though you can set your own)
 
-#### Usage:
-
-##### SASS
-
+##### Usage
 ```
 .ear-left {
 	width:resp(300);
@@ -17,12 +14,20 @@ To help you calculate percentages based on pixels and a standard web width of 96
 	// outputs 50.4166%
 }
 ```
+##### Defaults
+```
+resp($target, $context)
+$target: User supplied, mandatory;
+$context: 960
+```
 
 
-### Ems Calculator `em($pxval, $base)`
+### Ems Calculator
 Automatically converts pixel values to ems. Since ems are relative units, we must know the base value. This mixin assumes a base unit size of 13; override by providing optional second value.  
 
-#### Usage:
+We had our own calculator but recently adapted it based on [Bourbon.io's slightly smarter style](http://bourbon.io/docs/#px-to-em).
+
+##### Usage:
 
 ```
 .section-h2 {
@@ -31,17 +36,19 @@ Automatically converts pixel values to ems. Since ems are relative units, we mus
 }
 ```
 
-* $pxval: Desired size in pixels. _Required_  
-* $base: Context size. Defaults to 13, which has been our document standard _Optional_   
-
-**Ref:** [Bourbon.io](http://bourbon.io/docs/#px-to-em)
+##### Defaults
+```
+em($pxval, $base)
+$pxval: Desired size in pixels. User supplied, mandatory;
+$base: 13
+```
 
 
 * * * 
 
 ## Helpers
 
-### Responsive Images `@include resp-img;`  
+### Responsive Images  
 Sets default properties of a responsive image, which are repetitive to write every time. Saves re-writing of multiple rules.
 
 ##### SASS
@@ -59,7 +66,8 @@ Sets default properties of a responsive image, which are repetitive to write eve
 }
 ```
 
-### Content `@include content;`  
+
+### Content 
 
 Fills a CSS element with blank content, though you can override with whatever you like. Mixin is optimized for filling the psuedo-clases :before, :after with blank content because they won't appear otherwise and the cross-browser character code for "blank" is tough to remember. 
 
@@ -85,7 +93,7 @@ Fills a CSS element with blank content, though you can override with whatever yo
 }
 ```
 
-### Transitions `@include trans(.2s, all, ease-in);`  
+### Transitions  
 Our custom shorthand for quick-application of transition properties. Mixin is preloaded with common defaults, which can be tweaked on a per-project basis. Every value is optional. Output is cross-browser compatible.  
 
 This mixin can't send multiple transitions at once. For multiple transitions and individual transition properties (just duration, property, delay, etc.) use [Compass defaults](http://compass-style.org/reference/compass/css3/transition/).
@@ -137,7 +145,7 @@ $timing-property: ease-in;
 
 
 
-### User Select `@include user-select;`  
+### User Select 
 Cross-browser mixin that makes text unselectable. Useful on button elements, particularly on touch devices where the user wants to click the button, not select the button text. 
 
 Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/Web/CSS/user-select): all | text | element | none (mixin default) 
