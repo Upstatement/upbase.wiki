@@ -59,7 +59,7 @@ Sets default properties of a responsive image, which are repetitive to write eve
 }
 ```
 
-### Content `@include content($content);`  
+### Content `@include content;`  
 
 Fills a CSS element with blank content, though you can override with whatever you like. Mixin is optimized for filling the psuedo-clases :before, :after with blank content because they won't appear otherwise and the cross-browser character code for "blank" is tough to remember. 
 
@@ -68,12 +68,20 @@ Fills a CSS element with blank content, though you can override with whatever yo
 .element:after {
 	@include content;
 }
+
+.element {
+	@include content(test);
+}
 ```
 
 ##### CSS Output
 ```
 .element:after {
 	content: '\0020';
+}
+
+.element {
+	content: 'test';
 }
 ```
 
@@ -119,12 +127,11 @@ This mixin can't send multiple transitions at once. For multiple transitions and
 ```
 
 ##### Variables & Defaults
-##### SASS
 ```
-@mixin trans($time, $properties, $timing-function);
-* $time: .2s;
-* $property: all;  
-* $timing-property: ease-in;
+@include trans($time, $properties, $timing-function);
+$time: .2s;
+$property: all;  
+$timing-property: ease-in;
 ```
 
 
