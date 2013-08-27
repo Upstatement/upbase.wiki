@@ -1,6 +1,7 @@
 ## Calculators
 
-### Responsive Calculator `resp`
+### Responsive Calculator  
+### `resp($target, $context)`
 To help you calculate percentages based on pixels and a standard web width of 960px (though you can set your own)
 
 #### Usage:
@@ -10,46 +11,42 @@ To help you calculate percentages based on pixels and a standard web width of 96
 ```
 .ear-left {
 	width:resp(300);
+	// outputs 31.25%;
 }
 .footer-copyright {
 	width:resp(605, 1200);
+	// outputs 50.4166%
 }
 ```
 
-##### CSS output:
 
-```
-.ear-left {
-	width:31.25%;
-}
-.footer-copyright {
-	width:50.41666666666666%;
-}
+### Ems Calculator 
+### `em($pxval, $base)`
+Automatically converts pixel values to ems. Since ems are relative units, we must know the base value. This mixin assumes a base unit size of 13; override by providing optional second value.  
 
-```
-
-### Ems Calculator `em`
-Simply writing ems while allowing you to think in more straightforward px values
-**Why** I don't think in ems. Do you?
- 
-**Note:** Ems calculated using the document base; override by providing optional second value
-
-**Ref:** [Bourbon.io](http://bourbon.io/docs/#px-to-em)
+#### Usage:
 
 ```
 .section-h2 {
 	font-size:em(20);
+	// outputs 1.538em
 }
 ```
+
+* $pxval: Desired size in pixels. _Required_  
+* $base: Context size. Defaults to 13, which has been our document standard _Optional_   
+
+**Ref:** [Bourbon.io](http://bourbon.io/docs/#px-to-em)
+
 
 * * * 
 
 ## Helpers
 
-### Responsive Images `resp-img`
-** FOR** Setting the default properties of a responsive image
+### Responsive Images
+### `@include resp-img;`  
+Sets default properties of a responsive image, which are repetitive to write every time. Saves re-writing of multiple rules.
 
-** WHY** It's repetitive. Saves re-writing of multiple rules.
 ##### SASS
 ```
 .hero-image {
@@ -65,44 +62,107 @@ Simply writing ems while allowing you to think in more straightforward px values
 }
 ```
 
-## Colors
+### Content
+### `@include content($content);`  
 
-// Content
-// ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
-// FOR: Filling psuedo-clases :before, :after with blank content
-// WHY: Psuedo classes won't appear unless you fill them with content.
-// This mixin includes the difficult-to-recall cross-browser character code for "blank". 
-// USE: @include content;
-@mixin content($content: \0020) {
-	content: "#{$content}";
+Fills a CSS element with blank content, though you can override with whatever you like. Mixin is optimized for filling the psuedo-clases :before, :after with blank content because they won't appear otherwise and the cross-browser character code for "blank" is tough to remember. 
+
+##### SASS
+```
+.element:after {
+	@include content;
 }
+```
 
-// Transitions
-// ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
-// FOR: Quick application of transition properties
-// WHY: This are our most common defaults
-// USE: @include trans;
-// USE: @include trans(.1s, opacity, linear);
-@mixin trans($trans-time: .2s, $trans-property: all, $trans-function: ease-in) {
-	@include single-transition(#{$trans-property}, #{$trans-time}, #{$trans-function}, false);
+##### CSS Output
+```
+.element:after {
+	content: '\0020';
 }
+```
 
-// User Select
-// ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
-// FOR: Making text unselectable by the user
-// WHY: Sometimes the cursor highlights text on clickable elements (in particular buttons),
-// which can confuse the user intent. This is especially true on touch interfaces. 
-// This mixin is an easy cross-browser way to repress text selection.
-// USE: @include user-select;
-@mixin user-select($user-select: none) {
-	-webkit-user-select: #{$user-select};
-	-khtml-user-select: #{$user-select};
-	-moz-user-select: #{$user-select};
-	-ms-user-select: #{$user-select};
-	-o-user-select: #{$user-select};
-	user-select: #{$user-select};
+### Transitions
+### `@include trans($time, $properties, $timing-function);`  
+Our custom shorthand for quick-application of transition properties. Mixin is preloaded with common defaults, which can be tweaked on a per-project basis. Every value is optional. Output is cross-browser compatible.  
+
+This mixin can't send multiple transitions at once. For multiple transitions and individual transition properties (just duration, property, delay, etc.) use [Compass defaults](http://compass-style.org/reference/compass/css3/transition/).
+
+##### SASS
+```
+.example-loaded {
+	@include trans(.5s, opacity, linear);
 }
+.example-time-only {
+	@include trans(.1s);
+}
+.example-default {
+	@include trans;
+}
+```
 
+##### CSS Output
+```
+.example-loaded {
+	-webkit-transition-property: opacity .5s linear;
+	-moz-transition-property: opacity .5s linear;
+	-o-transition-property: opacity .5s linear;
+	transition-property: opacity .5s linear;
+}
+.example-time-only {
+	-webkit-transition-property: all .1s ease-in;
+	-moz-transition-property: all .1s ease-in;
+	-o-transition-property: all .1s ease-in;
+	transition-property: all .1s ease-in;
+}
+.example-default {
+	-webkit-transition-property: all .2s ease-in;
+	-moz-transition-property: all .2s ease-in;
+	-o-transition-property: all .2s ease-in;
+	transition-property: all .2s ease-in;
+}
+```
+
+##### Defaults
+* Time: .2s  
+* Properties: All  
+* Timing Function: Ease-In
+
+
+### User Select
+### `@include user-select;`  
+Cross-browser mixin that makes text unselectable. Useful on button elements, particularly on touch devices where the user wants to click the button, not select the button text. 
+
+Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/Web/CSS/user-select): all | text | element | none (mixin default) 
+
+##### SASS
+```
+.example {
+	@include user-select;
+}
+.example-element {
+	@include user-select(element);
+}
+```
+
+##### CSS Output
+```
+.example {
+	-webkit-user-select: none;
+	-khtml-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	-o-user-select: none;
+	user-select: none;
+}
+.example-element {
+	-webkit-user-select: element;
+	-khtml-user-select: element;
+	-moz-user-select: element;
+	-ms-user-select: element;
+	-o-user-select: element;
+	user-select: element;
+}
+```
 
 // Reset Clearfix
 // ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
