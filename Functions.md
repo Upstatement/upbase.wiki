@@ -77,10 +77,11 @@ Fills a CSS element with blank content, though you can override with whatever yo
 }
 ```
 
-### Transitions `@include trans($time, $properties, $timing-function);`  
+### Transitions `@include trans(.2s, all, ease-in);`  
 Our custom shorthand for quick-application of transition properties. Mixin is preloaded with common defaults, which can be tweaked on a per-project basis. Every value is optional. Output is cross-browser compatible.  
 
 This mixin can't send multiple transitions at once. For multiple transitions and individual transition properties (just duration, property, delay, etc.) use [Compass defaults](http://compass-style.org/reference/compass/css3/transition/).
+
 
 ##### SASS
 ```
@@ -117,10 +118,16 @@ This mixin can't send multiple transitions at once. For multiple transitions and
 }
 ```
 
-##### Defaults
-* Time: .2s  
-* Properties: All  
-* Timing Function: Ease-In
+##### Variables & Defaults
+##### SASS
+```
+@mixin trans($time, $properties, $timing-function);
+* $time: .2s;
+* $property: all;  
+* $timing-property: ease-in;
+```
+
+
 
 
 ### User Select `@include user-select;`  
@@ -620,4 +627,3 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 @mixin invisible { 
 	visibility: hidden; 
 }
-
