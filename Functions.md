@@ -19,8 +19,7 @@ To help you calculate percentages based on pixels and a standard web width of 96
 ```
 
 
-### Ems Calculator 
-### `em($pxval, $base)`
+### Ems Calculator `em($pxval, $base)`
 Automatically converts pixel values to ems. Since ems are relative units, we must know the base value. This mixin assumes a base unit size of 13; override by providing optional second value.  
 
 #### Usage:
@@ -42,8 +41,7 @@ Automatically converts pixel values to ems. Since ems are relative units, we mus
 
 ## Helpers
 
-### Responsive Images
-### `@include resp-img;`  
+### Responsive Images `@include resp-img;`  
 Sets default properties of a responsive image, which are repetitive to write every time. Saves re-writing of multiple rules.
 
 ##### SASS
@@ -61,8 +59,7 @@ Sets default properties of a responsive image, which are repetitive to write eve
 }
 ```
 
-### Content
-### `@include content($content);`  
+### Content `@include content($content);`  
 
 Fills a CSS element with blank content, though you can override with whatever you like. Mixin is optimized for filling the psuedo-clases :before, :after with blank content because they won't appear otherwise and the cross-browser character code for "blank" is tough to remember. 
 
@@ -80,8 +77,7 @@ Fills a CSS element with blank content, though you can override with whatever yo
 }
 ```
 
-### Transitions
-### `@include trans($time, $properties, $timing-function);`  
+### Transitions `@include trans($time, $properties, $timing-function);`  
 Our custom shorthand for quick-application of transition properties. Mixin is preloaded with common defaults, which can be tweaked on a per-project basis. Every value is optional. Output is cross-browser compatible.  
 
 This mixin can't send multiple transitions at once. For multiple transitions and individual transition properties (just duration, property, delay, etc.) use [Compass defaults](http://compass-style.org/reference/compass/css3/transition/).
@@ -127,8 +123,7 @@ This mixin can't send multiple transitions at once. For multiple transitions and
 * Timing Function: Ease-In
 
 
-### User Select
-### `@include user-select;`  
+### User Select `@include user-select;`  
 Cross-browser mixin that makes text unselectable. Useful on button elements, particularly on touch devices where the user wants to click the button, not select the button text. 
 
 Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/Web/CSS/user-select): all | text | element | none (mixin default) 
