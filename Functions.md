@@ -1,7 +1,6 @@
 ## Calculators
 
-### Responsive Calculator  
-### `resp($target, $context)`
+### Responsive Calculator `resp($target, $context)`
 To help you calculate percentages based on pixels and a standard web width of 960px (though you can set your own)
 
 #### Usage:
