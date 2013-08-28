@@ -265,34 +265,13 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 
 ### Colors
 
-#### tint
-
-#### shade
-
-#### white
-
-```
-.background {
-	color:white(60);
-}
-```
-
-#### black
-
-```
-.body-text {
-	color:black(90);
-}
-```
-
-
 #### Tint & Shade    
 * FOR: More reliable color manipulation    
 * WHY: Built-in SASS color functions can be limited and unpredictable. This functions more like swatch tints in Adobe programs    
 * HOW: Adds a percentage of black or white to the base color    
 * REF: http://bourbon.io/docs/#tint-shade    
-* USE: @include tint(red, 40%);
-
+* USE: @include tint(red, 40%);    
+```
 // Add percentage of white to a color
 @function tint($color, $percent){
   @return mix(white, $color, $percent);
@@ -302,26 +281,26 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 @function shade($color, $percent){
   @return mix(black, $color, $percent);
 }
+```
 
 
 #### Black & White    
 * FOR: Making blacks and whites when you need em    
-* USE: color: black(40);   
-@function black($amt : 50){
-	$pct = $amt / 100;
-	$pct = 1 - $pct;
-	@return rgb(255 * $pct, 255 * $pct, 255*$pct);
+* JARED PLEASE ELABORATE. What does it do, exactly? Makes a white with 60% opacity?
+```
+.background {
+	color:white(60);
 }
-
-@function white($amt : 50){
-	$pct = $amt / 100;
-	@return rgb(255 * $pct, 255 * $pct, 255*$pct);
+.body-text {
+	color:black(90);
 }
+```
 
 ### Input Defaults    
 * FOR: Zero'ing out the style on an input field (text input, radio button, etc)    
 * WHY: It's a lot to write and remember all these characteristics    
-* USE: @include input-default;
+* USE: @include input-default;    
+```
 @mixin input-default {
 	border: 0;
 	background-color: transparent;
@@ -332,13 +311,15 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 		outline: 0;
 	}
 }
+```
 
 
 ### Triangles    
 * FOR: Quickly making CSS triangles    
 * WHY: It's annoying to remember how these attribute work    
 * Plus CSS triangles are really flexible and awesome    
-* USE: @include triangle(right, 6px, #000, .68);
+* USE: @include triangle(right, 6px, #000, .68);    
+```
 @mixin triangle($tri-orientation: down, $tri-width: 3px, $tri-color: #666, $mult:1) {
 	@include rotate(.1deg);
 	
@@ -368,11 +349,14 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 		border-right:0px solid transparent;
 	}
 }
+```
 
 ### Absolute Positioning    
 * FOR: Quickly setting the top, right, left, and bottom positions of an absolutely positioned element    
 * WHY: It's verbose to write everytime in CSS    
-* USE: @include absolute(0 0 10px 0);    
+* USE: @include absolute(0 0 10px 0);     
+
+```
 @mixin absolute($coordinates: n n n n) {
 
   $top: nth($coordinates, 1);
@@ -430,22 +414,27 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 	bottom: auto;
 	left: auto;
 }
+```
 
 ### Ellipsis    
 * FOR: Truncating text with an ellipsis the CSS way    
 * WHY: It's hard to recall using this combination of attributes    
-* USE: @include ellipsis;    
+* USE: @include ellipsis;     
+```
 @mixin ellipsis {
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
+```
 
 
 ### Placeholder Text    
 * FOR: Styling placeholder text color states (default, hover, focus)    
 * WHY: Provides a shortcut for writing the code, which is necessarily long because selectors cannot be combined. Also a cross-browser solution.    
-* USE: @include placholder(#999, #999, #222);
+* USE: @include placholder(#999, #999, #222);    
+
+```
 @mixin placeholder($default: inherit, $hover: $default, $focus: $default){
 	// You have to declare these separately in order to work
 	&::-webkit-input-placeholder {
@@ -467,6 +456,8 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 	    color: $focus;
 	}
 }
+```
+
 	
 
 ### SVG Fallback Pattern    
@@ -477,6 +468,7 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 * REF: http://compass-style.org/reference/compass/helpers/urls    
 * USE: @include svg(imageName);    
 
+```
 @mixin svg($image) {
 	// Variables
 	$path: "_icons/";
@@ -500,14 +492,16 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 		background-image: image-url($svg);
 	}
 } // svg
+```
 
 
 
-
-FOUT: Flash of Unstyled Type    
+### FOUT: Flash of Unstyled Type    
 * FOR: Making text appear on the page only after webfonts have loaded. Doesn't work without the hooks provided by using Google Webfont Loader (see: snips.html).    
 * WHY: Who wants to write this same six lines of code over and over?    
-* USE: @include fout;    
+* USE: @include fout;        
+
+```
 @mixin fout {
 	.wf-loading & {
 		visibility: hidden;
@@ -517,13 +511,15 @@ FOUT: Flash of Unstyled Type
 		visibility: visible;
 	}	
 }
+```
 
-Retina Background Images    
+### Retina Background Images    
 * FOR: Serving larger background images when the user agent has a retina display    
 * WHY: Because it's a long list of hard-to-remember proprietary code    
 * REF: Idea originates here: http://37signals.com/svn/posts/3271-easy-retina-ready-images-using-scss    
 * USE: @include retina(image.png, 8px, 10px);    
 
+```
 @mixin retina($image, $width, $height) {
   @media (min--moz-device-pixel-ratio: 1.1),
          (-o-min-device-pixel-ratio: 2.1/2),
@@ -535,6 +531,7 @@ Retina Background Images
 	@include background-size($width $height);
   }
 }
+```
 
 
 ### Responsive Video    
@@ -543,6 +540,7 @@ Retina Background Images
 * REF: http://webdesignerwall.com/tutorials/css-elastic-videos    
 * USE: @include video;    
 
+```
 @mixin video($aspect: wide) {
 
 	@if $aspect == wide or $aspect == cinema or $aspect == 16/9 {
@@ -566,6 +564,7 @@ Retina Background Images
       height: 100%;
   }
 }
+```
 
 
 // ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
