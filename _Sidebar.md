@@ -1,14 +1,14 @@
-[[Functions]]
+####[[Functions]]
  * [Calculators](Functions#Calculators)   
  * [Responsive Calculator](Functions#responsive-calculator)   
  * [Ems Calculator](Functions#ems-calculator)   
  * [Strip Units](Functions#strip-units)   
 
-[[Layout]]
+####[[Layout]]
  * [Columns/UI Grid](Layout#columns)   
  * [Media Grid](Layout#media-grid)      
 
-[[Helpers]]
+####[[Helpers]]
  * [Responsive Images](Helpers#responsive-images)   
  * [Content](Helpers#content)      
  * [User-Select](Helpers#user-select)   
