@@ -198,11 +198,11 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 }
 ```
 
-// Reset Clearfix
-// ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
-// FOR: Removing pie-clearfix from an element after it's been applied
-// WHY: Hard to remember attribute combo. Helpful in responsive layouts.
-// USE: @include reset-clearfix;
+### Reset Clearfix
+* FOR: Removing pie-clearfix from an element after it's been applied    
+* WHY: Hard to remember attribute combo. Helpful in responsive layouts.    
+* USE: @include reset-clearfix;    
+
 @mixin reset-clearfix {
 	&:after {
 		display: initial;
@@ -211,13 +211,12 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 }
 
 
-// Size
-// ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
-// FOR: Applying width & height in a single declaration
-// WHY: Faster. Less typing. Easier to deal with squares.
-// NOTE: If you supply a single value, the result is a square  
-// REF: http://bourbon.io/docs/#size
-// USE: @include size(50px 100px);
+### Size    
+* FOR: Applying width & height in a single declaration    
+* WHY: Faster. Less typing. Easier to deal with squares    
+* NOTE: If you supply a single value, the result is a square    
+* REF: http://bourbon.io/docs/#size    
+* USE: @include size(50px 100px);
  
 @mixin size($size) {
   @if length($size) == 1 {
@@ -287,14 +286,12 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 ```
 
 
-// Tint & Shade 
-// ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
-// FOR: More reliable color manipulation
-// WHY: Built-in SASS color functions can be limited and unpredictable
-// This functions more like swatch tints in Adobe programs
-// HOW: Adds a percentage of black or white to the base color
-// REF: http://bourbon.io/docs/#tint-shade
-// USE: @include tint(red, 40%);
+#### Tint & Shade    
+* FOR: More reliable color manipulation    
+* WHY: Built-in SASS color functions can be limited and unpredictable. This functions more like swatch tints in Adobe programs    
+* HOW: Adds a percentage of black or white to the base color    
+* REF: http://bourbon.io/docs/#tint-shade    
+* USE: @include tint(red, 40%);
 
 // Add percentage of white to a color
 @function tint($color, $percent){
@@ -307,10 +304,9 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 }
 
 
-// Black & White
-// ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
-// FOR: Making blacks and whties when you need em
-// USE: color: black(40);
+#### Black & White    
+* FOR: Making blacks and whites when you need em    
+* USE: color: black(40);   
 @function black($amt : 50){
 	$pct = $amt / 100;
 	$pct = 1 - $pct;
@@ -322,11 +318,10 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 	@return rgb(255 * $pct, 255 * $pct, 255*$pct);
 }
 
-// Input Defaults 
-// ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
-// FOR: Zero'ing out the style on an input field (text input, radio button, etc)
-// WHY: It's a lot to write and remember all these characteristics
-// USE: @include input-default;
+### Input Defaults    
+* FOR: Zero'ing out the style on an input field (text input, radio button, etc)    
+* WHY: It's a lot to write and remember all these characteristics    
+* USE: @include input-default;
 @mixin input-default {
 	border: 0;
 	background-color: transparent;
@@ -339,12 +334,11 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 }
 
 
-// Triangles
-// ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
-// FOR: Quickly making CSS triangles
-// WHY: It's annoying to remember how these attribute work. 
-// Plus CSS triangles are really flexible and awesome.
-// USE: @include triangle(right, 6px, #000, .68);
+### Triangles    
+* FOR: Quickly making CSS triangles    
+* WHY: It's annoying to remember how these attribute work    
+* Plus CSS triangles are really flexible and awesome    
+* USE: @include triangle(right, 6px, #000, .68);
 @mixin triangle($tri-orientation: down, $tri-width: 3px, $tri-color: #666, $mult:1) {
 	@include rotate(.1deg);
 	
@@ -375,11 +369,10 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 	}
 }
 
-// Absolute Positioning
-// ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
-// FOR: Quickly setting the top, right, left, and bottom positions of an absolutely positioned element
-// WHY: It's verbose to write everytime in CSS
-// USE: @include absolute(0 0 10px 0);
+### Absolute Positioning    
+* FOR: Quickly setting the top, right, left, and bottom positions of an absolutely positioned element    
+* WHY: It's verbose to write everytime in CSS    
+* USE: @include absolute(0 0 10px 0);    
 @mixin absolute($coordinates: n n n n) {
 
   $top: nth($coordinates, 1);
@@ -438,11 +431,10 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 	left: auto;
 }
 
-// Ellipsis
-// ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
-// FOR: Truncating text with an ellipsis the CSS way
-// WHY: It's hard to recall using this combination of attributes
-// USE: @include ellipsis;
+### Ellipsis    
+* FOR: Truncating text with an ellipsis the CSS way    
+* WHY: It's hard to recall using this combination of attributes    
+* USE: @include ellipsis;    
 @mixin ellipsis {
 	overflow: hidden;
 	text-overflow: ellipsis;
@@ -450,12 +442,10 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 }
 
 
-// Placeholder Text
-// ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
-// FOR: Styling placeholder text color states (default, hover, focus) 
-// WHY: Provides a shortcut for writing the code, which is necessarily long
-// because selectors cannot be combined. Also a cross-browser solution.
-// USE: @include placholder(#999, #999, #222);
+### Placeholder Text    
+* FOR: Styling placeholder text color states (default, hover, focus)    
+* WHY: Provides a shortcut for writing the code, which is necessarily long because selectors cannot be combined. Also a cross-browser solution.    
+* USE: @include placholder(#999, #999, #222);
 @mixin placeholder($default: inherit, $hover: $default, $focus: $default){
 	// You have to declare these separately in order to work
 	&::-webkit-input-placeholder {
