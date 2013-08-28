@@ -469,17 +469,13 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 }
 	
 
-// SVG Fallback Pattern
-// ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
-// FOR: Setting PNG fallbacks for SVG background images
-// WHY: Saves time and typing and is guaranteed to work across devices 
-// NOTE 1: You still need to set the display (inline-block or block) 
-// and a height/width for the container
-// NOTE 2: "image-url" is a helper that automatically creates a relative link to the _img folder
-// from wherever it's called. This function is built-in to Compass. It's rare that you'll need
-// change the base folder (_img) but it can be done in the config.rb file in the root 
-// REF: http://compass-style.org/reference/compass/helpers/urls
-// USE: @include svg(imageName);
+### SVG Fallback Pattern    
+* FOR: Setting PNG fallbacks for SVG background images    
+* WHY: Saves time and typing and is guaranteed to work across devices    
+* NOTE 1: You still need to set the display (inline-block or block) and a height/width for the container    
+* NOTE 2: "image-url" is a helper that automatically creates a relative link to the _img folder from wherever it's called. This function is built-in to Compass. It's rare that you'll need change the base folder (_img) but it can be done in the config.rb file in the root    
+* REF: http://compass-style.org/reference/compass/helpers/urls    
+* USE: @include svg(imageName);    
 
 @mixin svg($image) {
 	// Variables
@@ -508,12 +504,10 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 
 
 
-// FOUT: Flash of Unstyled Type
-// ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
-// FOR: Making text appear on the page only after webfonts have loaded.
-// Doesn't work without the hooks provided by using Google Webfont Loader (see: snips.html).
-// WHY: Who wants to write this same six lines of code over and over?
-// USE: @include fout;
+FOUT: Flash of Unstyled Type    
+* FOR: Making text appear on the page only after webfonts have loaded. Doesn't work without the hooks provided by using Google Webfont Loader (see: snips.html).    
+* WHY: Who wants to write this same six lines of code over and over?    
+* USE: @include fout;    
 @mixin fout {
 	.wf-loading & {
 		visibility: hidden;
@@ -524,12 +518,11 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 	}	
 }
 
-// Retina Background Images
-// ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
-// FOR: Serving larger background images when the user agent has a retina display 
-// WHY: Because it's a long list of hard-to-remember proprietary code
-// REF: Idea originates here: http://37signals.com/svn/posts/3271-easy-retina-ready-images-using-scss
-// USE: @include retina(image.png, 8px, 10px);
+Retina Background Images    
+* FOR: Serving larger background images when the user agent has a retina display    
+* WHY: Because it's a long list of hard-to-remember proprietary code    
+* REF: Idea originates here: http://37signals.com/svn/posts/3271-easy-retina-ready-images-using-scss    
+* USE: @include retina(image.png, 8px, 10px);    
 
 @mixin retina($image, $width, $height) {
   @media (min--moz-device-pixel-ratio: 1.1),
@@ -544,12 +537,11 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 }
 
 
-// Responsive Video
-// ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
-// FOR: Giving yourself a responsive video that maintains its aspect ratio 
-// WHY: Annoying to remember/lookup
-// REF: http://webdesignerwall.com/tutorials/css-elastic-videos
-// USE: @include video;
+### Responsive Video    
+* FOR: Giving yourself a responsive video that maintains its aspect ratio    
+* WHY: Annoying to remember/lookup    
+* REF: http://webdesignerwall.com/tutorials/css-elastic-videos    
+* USE: @include video;    
 
 @mixin video($aspect: wide) {
 
@@ -611,11 +603,7 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 
 
 
-// ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
-//
-// Paul Irish HTML5 Helpers	
-//
-// ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
+## Paul Irish HTML5 Helpers	
 
 // Image replacement
 @mixin ir { 
