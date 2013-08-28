@@ -53,7 +53,7 @@ strip-units(21em)
 // outputs 21
 ```
 
-There's also great example in our very own em calculator. You enter a value in pixels, it outputs an em. But what happens if the user actually writes on the px unit in the function `em(18px)`. We don't want it to fail. Strip-units to the rescue!  
+There's also great example in our very own em calculator. You enter a value in pixels, it outputs an em. But what happens if the user actually writes the px unit in the function like this: `em(18px)`? We don't want it to fail. Strip-units to the rescue!  
 ```
 @function em($pxval, $base: 13) {
 	$pxval: strip-units($pxval);
