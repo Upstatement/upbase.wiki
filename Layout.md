@@ -1,5 +1,9 @@
 ### Columns
-This mixin helps to quickly write cross-browser layouts using our common naming convention. Most commonly used for large layouts, creating columns that structure an entire page. While it's possible to use in smaller situations, such usage is discouraged. There's usually a better way (see: [Pairs](#pairs) or [Media Grid](#media-grid).
+This mixin helps to quickly write cross-browser column layouts using our `.col` naming convention. Supports up to six columns of varying widths. 
+
+**Usage** Designed for large layout situations, like when you're coding the columns that will structure an entire page. While it's possible to use for micro-layouts, you're usually a better off with [Pairs](Layout#pairs) or [Media Grid](Layout#media-grid) — see below.
+
+**Notes** This method uses right margin to set the space between columns. Margin gets set to zero on the the final column. Units must be used consistently across the mixin. You can't set a width in percentages and a gutter in pixels. 
 
 #### Standard
 
@@ -48,7 +52,35 @@ This mixin helps to quickly write cross-browser layouts using our common naming 
 ```
 
 ### Media Grid
-Used to create a grid of items with equal widths. Great for grids that may have an unknown number of items. Space between objects can be precisely controlled with a percentage OR pixel value. to create a
+Used to create a grid of items with equal widths using our `.media-block` naming convention. Great when designing for an unknown or varying number of items. Equally great for simple 50/50, 33/33/33, etc. grids as well. 
+
+**Usage** Designed for smaller layout situations, such as a grid of photos or three side-by-side teases.
+
+**Notes** 
+* This method uses padding and negative margin to set the space between each column. Unlike columns mixin, the gutter between objects can be precisely controlled with a percentage OR pixel value.
+* The third argument in the mixin lets you override the default `.media-block` naming convention with your own custom class name. See example below.
+
+ ###### HTML:
+
+```html
+<div class="three-up">
+	<section class="ui-block-1">
+		<div class="ui-block-inner">
+
+			<!-- Block 1 Content Goes Here -->
+
+		</div> <!-- /ui-block-inner -->
+	</section> <!-- /ui-block-1 -->
+	<section class="ui-block-2">
+		<div class="ui-block-inner">
+
+			<!-- Block 2 Content Goes Here -->
+
+		</div> <!-- /ui-block-inner -->
+	</section> <!-- /ui-block-2 --> 
+</article> <!-- /l-static -->
+```
+
 
 ### Art & Text Pairs
 Used for large layout situations
