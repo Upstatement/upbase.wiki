@@ -10,7 +10,7 @@ This mixin helps to quickly write cross-browser column layouts using our `.col` 
 ###### SCSS:
 
 ```scss
-.whatever {
+.l-leftbar {
 	@include cols(2, 30, 70);
 }
 ```
@@ -18,7 +18,7 @@ This mixin helps to quickly write cross-browser column layouts using our `.col` 
 ###### HTML:
 
 ```html
-<section class="whatever">
+<section class="l-leftbar">
 	<div class="col-1">
 		<!-- Column 1 Content Goes Here -->
 	</div>
@@ -52,7 +52,7 @@ This mixin helps to quickly write cross-browser column layouts using our `.col` 
 ```
 
 ### Media Grid
-Used to create a grid of items with equal widths using our `.media-block` naming convention. Great when designing for an unknown or varying number of items. Equally great for simple 50/50, 33/33/33, etc. grids as well. 
+Used to create a grid of items with equal widths using our `.media-block` naming convention (though this can be configured). Great for simple 50/50, 33/33/33, etc. grids. Particularly useful when designing for an unknown or varying number of items. 
 
 **Usage** Designed for smaller layout situations, such as a grid of photos or three side-by-side teases.
 
@@ -60,10 +60,25 @@ Used to create a grid of items with equal widths using our `.media-block` naming
 * This method uses padding and negative margin to set the space between each column. Unlike columns mixin, the gutter between objects can be precisely controlled with a percentage OR pixel value.
 * The third argument in the mixin lets you override the default `.media-block` naming convention with your own custom class name. See example below.
 
- ###### HTML:
+###### SCSS:
+
+```scss
+// Creates 3-across grid with 30px gutter between each item 
+.grid-3 {
+	@include media-grid(3, 30px);
+}
+
+// Creates 5-across grid with a 40px gutter between each item, applied to class named .grid-item
+//  
+.grid-5 {
+	@include media-grid(5, 40px, '.grid-item');
+}
+```
+
+###### HTML:
 
 ```html
-<div class="three-up">
+<div class="grid-3">
 	<section class="media-block">
 		<!-- Media Block Content Goes Here -->
 	</section> <!-- /media-block -->
@@ -74,11 +89,23 @@ Used to create a grid of items with equal widths using our `.media-block` naming
 		<!-- Media Block Content Goes Here -->
 	</section> <!-- /media-block -->
 </article> <!-- /three-up -->
+
+<div class="grid-5">
+	<section class="grid-item">
+		<!-- Media Block Content Goes Here -->
+	</section> <!-- /media-block -->
+	<section class="grid-item">
+		<!-- Media Block Content Goes Here -->
+	</section> <!-- /grid-item -->
+	<section class="media-block">
+		<!-- Media Block Content Goes Here -->
+	</section> <!-- /grid-item -->
+</article> <!-- /three-up -->
 ```
 
 
 ### Art & Text Pairs
-Used for large layout situations
+Used for micro-layout situations. The most common 
 
 * FOR: Harmoniously placing art and text next to each other. Good for thumbnails/text and many other art/text situations. Mixin is applied to the parent. CSS affects parent & children. See HTML for proper pattern.
 * WHY: It's a common pattern. It's easier to write this way.
