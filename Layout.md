@@ -53,6 +53,8 @@ This mixin helps to quickly write cross-browser column layouts using our `.col` 
 ```
 
 ### Media Grid
+<img src="http://i.imgur.com/rPznMJF.png" alt="Media Grid Visual Example" style="display: block; margin-bottom: 20px;" />      
+
 Used to create a grid of items with equal widths using our `.media-block` naming convention (though this can be configured). Great for simple 50/50, 33/33/33, etc. grids. Particularly useful when designing for an unknown or varying number of items. 
 
 **Usage** Designed for smaller layout situations, such as a grid of photos or three side-by-side teases.
@@ -60,8 +62,6 @@ Used to create a grid of items with equal widths using our `.media-block` naming
 **Notes** 
 * This method uses padding and negative margin to set the space between each column. Unlike columns mixin, the gutter between objects can be precisely controlled with a percentage OR pixel value.
 * The third argument in the mixin lets you override the default `.media-block` naming convention with your own custom class name. See example below.
-
-<img src="http://i.imgur.com/rPznMJF.png" alt="Media Grid Visual Example" style="display: block;" />      
 
 ###### SCSS:
 
@@ -108,6 +108,8 @@ Used to create a grid of items with equal widths using our `.media-block` naming
 
 
 ### Art & Text Pairs
+<img src="http://i.imgur.com/Ays6UAc.png" alt="Art/Text Pair Visual Example" style="display: block; margin-bottom: 20px;" />      
+ 
 Used for micro-layout situations. The most common 
 
 * FOR: Harmoniously placing art and text next to each other. Good for thumbnails/text and many other art/text situations. Mixin is applied to the parent. CSS affects parent & children. See HTML for proper pattern.
