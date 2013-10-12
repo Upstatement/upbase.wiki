@@ -110,10 +110,26 @@ Used to create a grid of items with equal widths using our `.media-block` naming
 ### Art & Text Pairs
 <img src="http://i.imgur.com/Ays6UAc.png" alt="Art/Text Pair Visual Example" style="display: block; margin-bottom: 20px;" />      
  
-Used for micro-layout situations. The most common 
+Harmoniously places art and text next to each other. Good for thumbnails/text and many other art/text situations. A common scenario is a comment block with the avatar on the left.
 
-* FOR: Harmoniously placing art and text next to each other. Good for thumbnails/text and many other art/text situations. Mixin is applied to the parent. CSS affects parent & children. See HTML for proper pattern.
-* WHY: It's a common pattern. It's easier to write this way.
+**Notes** 
+* Mixin is applied to the parent. CSS affects parent & children. See HTML for proper pattern.
+* By default, the text is vertically aligned to center. That means if the image is taller than the text, text will be vertically aligned. This is configurable.
+* Default alignment is with art on the left, though this can be flipped.
+
+###### SCSS:
+
+```scss
+// Art is 100px wide. 30px gutter between art & text. Text fills remaining space.
+.l-pair {
+	@include pair(100px, 30px);
+}
+// Art is 10% wide. 4% gutter between art & text. 
+// Vertically aligned to top. Art on the right.
+.art-right {
+	@include pair(10%, 4%, top, right);
+}
+```
 
 ###### HTML:
 
@@ -127,12 +143,4 @@ Used for micro-layout situations. The most common
 		<p>Paragraph paragraph paragraph paragraph</p>
 	</div> <!-- /txt-bd -->
 </article> <!-- /l-pair -->
-```
-
-###### SCSS:
-
-```scss
-.parent {
-	@include pair(100px, 30px);
-}
 ```
