@@ -64,21 +64,16 @@ Used to create a grid of items with equal widths using our `.media-block` naming
 
 ```html
 <div class="three-up">
-	<section class="ui-block-1">
-		<div class="ui-block-inner">
-
-			<!-- Block 1 Content Goes Here -->
-
-		</div> <!-- /ui-block-inner -->
-	</section> <!-- /ui-block-1 -->
-	<section class="ui-block-2">
-		<div class="ui-block-inner">
-
-			<!-- Block 2 Content Goes Here -->
-
-		</div> <!-- /ui-block-inner -->
-	</section> <!-- /ui-block-2 --> 
-</article> <!-- /l-static -->
+	<section class="media-block">
+		<!-- Media Block Content Goes Here -->
+	</section> <!-- /media-block -->
+	<section class="media-block">
+		<!-- Media Block Content Goes Here -->
+	</section> <!-- /media-block -->
+	<section class="media-block">
+		<!-- Media Block Content Goes Here -->
+	</section> <!-- /media-block -->
+</article> <!-- /three-up -->
 ```
 
 
