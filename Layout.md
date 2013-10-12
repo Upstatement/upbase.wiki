@@ -30,6 +30,7 @@ This mixin helps to quickly write cross-browser column layouts using our `.col` 
 
 #### Liquid & Fixed Width Column  
 
+<img src="http://i.imgur.com/MeQLKmP.png" alt="Liquid/Fixed Width Visual Example" style="display: block;" />      
 ###### HTML:
 
 ```html
@@ -59,6 +60,8 @@ Used to create a grid of items with equal widths using our `.media-block` naming
 **Notes** 
 * This method uses padding and negative margin to set the space between each column. Unlike columns mixin, the gutter between objects can be precisely controlled with a percentage OR pixel value.
 * The third argument in the mixin lets you override the default `.media-block` naming convention with your own custom class name. See example below.
+
+<img src="http://i.imgur.com/rPznMJF.png" alt="Media Grid Visual Example" style="display: block;" />      
 
 ###### SCSS:
 
