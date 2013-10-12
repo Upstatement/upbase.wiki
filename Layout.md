@@ -11,7 +11,7 @@ This mixin helps to quickly write cross-browser column layouts using our `.col` 
 
 ```scss
 .l-leftbar {
-	@include cols(2, 30, 70);
+	@include cols(2, 30%, 70%);
 }
 ```
 
