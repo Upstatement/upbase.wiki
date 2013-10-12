@@ -7,6 +7,7 @@
 **[[Layout]]**
  * [Columns/UI Grid](Layout#columns)   
  * [Media Grid](Layout#media-grid)      
+ * [Art & Text Pairs](Layout#art-text-pairs)      
 
 **[[Helpers]]**
  * [Responsive Images](Helpers#responsive-images)   
