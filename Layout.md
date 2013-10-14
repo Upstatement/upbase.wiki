@@ -74,8 +74,8 @@ Create a layout with one static-width column and one that flexes to fill the rem
 ###### Defaults:
 ```
 grid-static($width, $margin, $static-col)
-$width: 300px;
-$margin: 40px;
+$width: Width of static column. Defaults to 300px;
+$margin: Gutter width. Defaults to 40px;
 $static-col: Set the static column. Defaults to right.
 ```
 
