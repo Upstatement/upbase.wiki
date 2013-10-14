@@ -28,9 +28,28 @@ This mixin helps to quickly write cross-browser column layouts using our `.col` 
 </section>
 ```
 
+
 #### Liquid & Fixed Width Column  
 
 <img src="http://i.imgur.com/MeQLKmP.png" alt="Liquid/Fixed Width Visual Example" style="display: block;" />      
+
+Create a layout with one static-width column and one that flexes to fill the remaining space. Doing this requires a specific HTML structure because of the CSS trickery involved.
+
+###### SCSS:
+
+```scss
+// Creates a 320px right-hand column with a 40px gutter
+.l-homepage {
+	@include static-grid(320px, 40px);
+}
+
+// Creates a 320px left-hand column with an 80px gutter
+.l-archive {
+	@include static-grid(220px, 80px, left);
+}
+
+```
+
 ###### HTML:
 
 ```html
@@ -50,6 +69,15 @@ This mixin helps to quickly write cross-browser column layouts using our `.col` 
 		</div> <!-- /ui-block-inner -->
 	</section> <!-- /ui-block-2 --> 
 </article> <!-- /l-static -->
+```
+
+###### Defaults:
+```
+grid-static($width, $margin, $static-col)
+$width: 300px;
+$margin: 40px;
+$static-col: Set the static column. Defaults to right.
+
 ```
 
 ### Media Grid
