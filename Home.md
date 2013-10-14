@@ -1,6 +1,6 @@
 Welcome to the upbase wiki! Here you'll find documentation for our custom set of functions, layout helpers, and other mixins. Navigate using the sidebar menu or jump to a section using the links below ...
 
-**[[Functions]]**    
+**[[Functions]]**     
 Functions usually perform calculations on numbers and can be called directly by name without an `@include` prefix 
 
 **[[Layout]]**    
