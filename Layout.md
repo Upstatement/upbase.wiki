@@ -77,7 +77,6 @@ grid-static($width, $margin, $static-col)
 $width: 300px;
 $margin: 40px;
 $static-col: Set the static column. Defaults to right.
-
 ```
 
 ### Media Grid
@@ -172,3 +171,12 @@ Harmoniously places art and text next to each other. Good for thumbnails/text an
 	</div> <!-- /txt-bd -->
 </article> <!-- /l-pair -->
 ```
+
+###### Defaults:
+```
+media-grid($num, $pad, $target) {
+$num: Number of columns. Defaults to 2;
+$pad: Space between each item. AKA: The Gutter. Defaults to 20px;
+$target: The class-name of the target children. Defaults to '.media-block'.
+```
+
