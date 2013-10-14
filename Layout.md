@@ -136,7 +136,7 @@ Used to create a grid of items with equal widths using our `.media-block` naming
 ###### Defaults:
 ```
 media-grid($num, $pad, $target)
-
+     
 $num: Number of columns. Defaults to 2;
 $pad: Space between each item. AKA: The Gutter. Defaults to 20px;
 $target: The class-name of the target children. Defaults to '.media-block'.
@@ -184,8 +184,8 @@ Harmoniously places art and text next to each other. Good for thumbnails/text an
 
 ###### Defaults:
 ```
-pair($art-width: 50px, $art-margin: 20px, $v-align: middle, $direction: left)
-
+pair($art-width, $art-margin, $v-align, $direction)
+     
 $art-width: Width of the art. Defaults to 50px;
 $art-margin: Gutter between art & text. Defaults to 20px; 
 $v-align: Vertical alignment. Defaults to middle;
