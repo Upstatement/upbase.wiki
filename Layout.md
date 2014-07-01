@@ -40,12 +40,12 @@ Create a layout with one static-width column and one that flexes to fill the rem
 ```scss
 // Creates a 320px right-hand column with a 40px gutter
 .l-homepage {
-	@include static-grid(320px, 40px);
+	@include grid-static(320px, 40px);
 }
 
 // Creates a 320px left-hand column with an 80px gutter
 .l-archive {
-	@include static-grid(220px, 80px, left);
+	@include grid-static(220px, 80px, left);
 }
 
 ```
