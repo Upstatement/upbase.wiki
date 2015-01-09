@@ -8,7 +8,7 @@ Upbase, the Upstatement helper framework, is a big mix between:
 * Tito's Pattern Library (for documentation of CSS styles and objects)
 * Bocoup's JavaScript patterns (for you know, JavaScript)
 
-##Sass/Compass
+##Sass vs. Compass
 Sass and Compass are similar ... but different. One is language, the other a framework.
 ####Sass
 Sass is like the base-level language that lets you do all the things CSS *should* let you do: variables, nesting, loops, etc. It's been around for awhile (since 2007).
