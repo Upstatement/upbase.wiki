@@ -151,7 +151,8 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 * NOTE: If you supply a single value, the result is a square    
 * REF: http://bourbon.io/docs/#size    
 * USE: @include size(50px 100px);
- 
+
+```scss 
 @mixin size($size) {
   @if length($size) == 1 {
     @if $size == auto {
@@ -196,6 +197,7 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
     }
   }
 }
+```
 
 ### Colors
 
