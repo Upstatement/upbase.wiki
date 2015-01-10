@@ -398,6 +398,45 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 }
 ```
 
+### Absolute Centering
+Centers absolutely positioned items horizontally, vertically, or both at once. Enter the dimensions of the object and this mixin center it by outputting the correct mix of height, width, positioning, and margin properties.  
+
+**Sass**
+```scss
+.center-example {
+   @include absolute-center(50px 50px);
+}
+
+.vertical-center-example {
+   @include absolute-center(n 22px);
+}
+```
+
+**CSS Output***
+```css
+.center-example {
+   position: absolute;
+   width: 50px;
+   height: 50px;
+   top: 50%;
+   left: 50%;
+   margin-left: -25px;
+   margin-top: -25px;
+}
+
+.vertical-center-example {
+   position: absolute;
+   height: 22px;
+   top: 50%;
+   margin-top: -11px;
+}
+```
+
+**Variables & Defaults
+```scss
+@include absolute-center($width $height);
+```
+
 ### Ellipsis    
 * FOR: Truncating text with an ellipsis the CSS way    
 * WHY: It's hard to recall using this combination of attributes    
