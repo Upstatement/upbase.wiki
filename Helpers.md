@@ -135,15 +135,21 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 ### Reset Clearfix
 * FOR: Removing pie-clearfix from an element after it's been applied    
 * WHY: Hard to remember attribute combo. Helpful in responsive layouts.    
-* USE: @include reset-clearfix;    
 
+**Sass**
+```scss
+@include reset-clearfix;
+```
+
+**Source**
+```scss
 @mixin reset-clearfix {
 	&:after {
 		display: initial;
 		clear: none;
 	}
 }
-
+```
 
 ### Size    
 * FOR: Applying width & height in a single declaration    
@@ -151,11 +157,12 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 * NOTE: If you supply a single value, the result is a square    
 * REF: http://bourbon.io/docs/#size    
 
-**In Use**
+**Sass**
 ```scss
 @include size(50px 100px);
 ```
 
+**Source**
 ```scss 
 @mixin size($size) {
   @if length($size) == 1 {
@@ -210,7 +217,13 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 * WHY: Built-in SASS color functions can be limited and unpredictable. This functions more like swatch tints in Adobe programs    
 * HOW: Adds a percentage of black or white to the base color    
 * REF: http://bourbon.io/docs/#tint-shade    
-* USE: @include tint(red, 40%);    
+
+**Sass**
+```scss
+@include tint(red, 40%);    
+```
+
+**Source**
 ```scss
 // Add percentage of white to a color
 @function tint($color, $percent){
@@ -239,7 +252,13 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 ### Input Defaults    
 * FOR: Zero'ing out the style on an input field (text input, radio button, etc)    
 * WHY: It's a lot to write and remember all these characteristics    
-* USE: @include input-default;    
+
+**Sass**
+```scss
+@include input-default;    
+```
+
+**Source**
 ```scss
 @mixin input-default {
 	border: 0;
@@ -258,7 +277,13 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 * FOR: Quickly making CSS triangles    
 * WHY: It's annoying to remember how these attribute work    
 * Plus CSS triangles are really flexible and awesome    
-* USE: @include triangle(right, 6px, #000, .68);    
+
+**Sass**
+```scss
+@include triangle(right, 6px, #000, .68);    
+```
+
+**Source**
 ```scss
 @mixin triangle($tri-orientation: down, $tri-width: 3px, $tri-color: #666, $mult:1) {
 	@include rotate(.1deg);
@@ -294,8 +319,25 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 ### Absolute Positioning    
 * FOR: Quickly setting the top, right, left, and bottom positions of an absolutely positioned element    
 * WHY: It's verbose to write everytime in CSS    
-* USE: @include absolute(0 0 10px 0);     
 
+**Sass**
+```scss
+.absolute-example {
+   @include absolute(n 0 10px 0);
+}
+```
+
+**CSS Output**
+``css
+.absolute-example {
+   position: absolute;
+   left: 0;
+   bottom: 10px;
+   right: 0;
+}
+```
+
+**Source**
 ```scss
 @mixin absolute($coordinates: n n n n) {
 
@@ -359,7 +401,13 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 ### Ellipsis    
 * FOR: Truncating text with an ellipsis the CSS way    
 * WHY: It's hard to recall using this combination of attributes    
-* USE: @include ellipsis;     
+
+**Sass**
+```scss
+@include ellipsis;     
+```
+
+**Source**
 ```scss
 @mixin ellipsis {
 	overflow: hidden;
@@ -372,8 +420,13 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 ### Placeholder Text    
 * FOR: Styling placeholder text color states (default, hover, focus)    
 * WHY: Provides a shortcut for writing the code, which is necessarily long because selectors cannot be combined. Also a cross-browser solution.    
-* USE: @include placholder(#999, #999, #222);    
 
+**Sass**
+```scss
+@include placholder(#999, #999, #222);    
+```
+
+**Source**
 ```scss
 @mixin placeholder($default: inherit, $hover: $default, $focus: $default){
 	// You have to declare these separately in order to work
@@ -406,8 +459,13 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 * NOTE 1: You still need to set the display (inline-block or block) and a height/width for the container    
 * NOTE 2: "image-url" is a helper that automatically creates a relative link to the _img folder from wherever it's called. This function is built-in to Compass. It's rare that you'll need change the base folder (_img) but it can be done in the config.rb file in the root    
 * REF: http://compass-style.org/reference/compass/helpers/urls    
-* USE: @include svg(imageName);    
 
+**Sass**
+```scss
+@include svg(imageName);    
+```
+
+**Source**
 ```scss
 @mixin svg($image) {
 	// Variables
@@ -439,8 +497,13 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 ### FOUT: Flash of Unstyled Type    
 * FOR: Making text appear on the page only after webfonts have loaded. Doesn't work without the hooks provided by using Google Webfont Loader (see: snips.html).    
 * WHY: Who wants to write this same six lines of code over and over?    
-* USE: @include fout;        
 
+**Sass**
+```scss
+@include fout;
+```
+
+**Source**
 ```scss
 @mixin fout {
 	.wf-loading & {
@@ -457,8 +520,13 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 * FOR: Serving larger background images when the user agent has a retina display    
 * WHY: Because it's a long list of hard-to-remember proprietary code    
 * REF: Idea originates here: http://37signals.com/svn/posts/3271-easy-retina-ready-images-using-scss    
-* USE: @include retina(image.png, 8px, 10px);    
 
+**Sass**
+```scss
+@include retina(image.png, 8px, 10px);    
+```
+
+**Source**
 ```scss
 @mixin retina($image, $width, $height) {
   @media (min--moz-device-pixel-ratio: 1.1),
@@ -478,8 +546,13 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 * FOR: Giving yourself a responsive video that maintains its aspect ratio    
 * WHY: Annoying to remember/lookup    
 * REF: http://webdesignerwall.com/tutorials/css-elastic-videos    
-* USE: @include video;    
 
+**Sass**
+```scss
+@include video;    
+```
+
+**Source**
 ```scss
 @mixin video($aspect: wide) {
 
