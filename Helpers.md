@@ -328,7 +328,7 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 ```
 
 **CSS Output**
-``css
+```css
 .absolute-example {
    position: absolute;
    left: 0;
