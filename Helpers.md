@@ -45,6 +45,43 @@ Fills a CSS element with blank content, though you can override with whatever yo
 }
 ```
 
+### Pseudo
+* FOR: Quickly pasting essential and commonly used properties that make psuedo classes work      
+* WHY: Easier than remembering and writing each time. Should cut down on mistakes/debugging      
+* NOTE: Also supports the common misspelling `psuedo`
+
+**Sass**
+```scss
+.example:before {
+   @include pseudo;
+}
+.example-absolute:after {
+   @include pseudo(10px 0 n 0);
+}
+```
+
+**CSS Output**
+```css
+.example:before {
+   content: '\0020';
+   display: block;
+}
+.example-absolute:after {
+   content: '\0020';
+   display: block;
+   position: absolute;
+   top: 10px;
+   right: 0;
+   left: 0;
+}
+```
+
+**Variables & Defaults**
+Absolute positioning will only be applied if you provide parameters
+```scss
+@mixin psuedo($coordinates: none);
+```
+
 ### Transitions  
 Our custom shorthand for quick-application of transition properties. Mixin is preloaded with common defaults, which can be tweaked on a per-project basis. Every value is optional. Output is cross-browser compatible.  
 
