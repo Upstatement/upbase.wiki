@@ -423,7 +423,7 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 
 **Sass**
 ```scss
-@include placholder(#999, #999, #222);    
+@include placeholder(#999, #999, #222);    
 ```
 
 **Source**
