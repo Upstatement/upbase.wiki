@@ -46,9 +46,9 @@ Fills a CSS element with blank content, though you can override with whatever yo
 ```
 
 ### Pseudo
-* FOR: Quickly pasting essential and commonly used properties that make psuedo classes work      
-* WHY: Easier than remembering and writing each time. Should cut down on mistakes/debugging      
-* NOTE: Also supports the common misspelling `psuedo`
+* **FOR:** Quickly pasting essential and commonly used properties that make psuedo classes work      
+* **WHY:** Easier than remembering and writing each time. Should cut down on mistakes/debugging      
+* **NOTE:** Also supports the common misspelling `psuedo`
 
 **Sass**
 ```scss
