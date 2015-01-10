@@ -159,55 +159,29 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 
 **Sass**
 ```scss
-@include size(50px 100px);
+.square-example {
+   @include size(25px);
+}
+.height-width-example {
+   @include size(50px 100px);
+}
 ```
 
-**Source**
-```scss 
-@mixin size($size) {
-  @if length($size) == 1 {
-    @if $size == auto {
-      width:  $size;
-      height: $size;
-    }
- 
-    @else if unitless($size) {
-      width:  $size + px;
-      height: $size + px;
-    }
- 
-    @else if not(unitless($size)) {
-      width:  $size;
-      height: $size;
-    }
-  }
- 
-  // Width x Height
-  @if length($size) == 2 {
-    $width:  nth($size, 1);
-    $height: nth($size, 2);
- 
-    @if $width == auto {
-      width: $width;
-    }
-    @else if not(unitless($width)) {
-      width: $width;
-    }
-    @else if unitless($width) {
-      width: $width + px;
-    }
- 
-    @if $height == auto {
-      height: $height;
-    }
-    @else if not(unitless($height)) {
-      height: $height;
-    }
-    @else if unitless($height) {
-      height: $height + px;
-    }
-  }
+**CSS Output**
+```css 
+.square-example {
+   width: 25px;
+   height: 25px;
 }
+.height-width-example {
+   width: 50px;
+   height: 100px;
+}
+```
+
+**Variables & Defaults**
+```scss
+@include size($width $height);
 ```
 
 ### Colors
@@ -255,20 +229,23 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 
 **Sass**
 ```scss
-@include input-default;    
+.input-example {
+    @include input-default;
+}    
 ```
 
-**Source**
-```scss
-@mixin input-default {
-	border: 0;
-	background-color: transparent;
-	@include box-shadow(none);
-	@include border-radius(0);
-	-webkit-appearance: none;
-	&:focus {
-		outline: 0;
-	}
+**CSS Output**
+```css
+.input-example {
+   border: 0;
+   background-color: transparent;
+   box-shadow: none;
+   border-radius: 0;
+   -webkit-appearance: none;
+}
+
+.input-example:focus {
+   outline: 0;
 }
 ```
 
@@ -337,58 +314,12 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 }
 ```
 
+
+### Unabsolute Positioning
+Quickly reset to default positioning
+
 **Source**
-```scss
-@mixin absolute($coordinates: n n n n) {
-
-  $top: nth($coordinates, 1);
-  $right: nth($coordinates, 2);
-  $bottom: nth($coordinates, 3);
-  $left: nth($coordinates, 4);
-
-  position: absolute;
-
-  @if $top == auto or $top == a {
-    top: auto;
-  }
-  // Print nothing if we write an "n" or "none"
-  @else if $top == n or $top == none {
-  }
-  @else {
-    top: $top;
-  }
-
-  @if $right == auto or $right == a {
-    right: auto;
-  }
-  // Print nothing if we write an "n" or "none"
-  @else if $right == n or $right == none {
-  }
-  @else {
-    right: $right;
-  }
-
-  @if $bottom == auto or $bottom == a {
-    bottom: auto;
-  }
-  // Print nothing if we write an "n" or "none"
-  @else if $bottom == n or $bottom == none{
-  }
-  @else {
-    bottom: $bottom;
-  }
-
-  @if $left == auto or $left == a {
-    left: auto;
-  }
-  // Print nothing if we write an "n" or "none"
-  @else if $left == n or $left == none {
-  }
-  @else {
-    left: $left;
-  }
-}
-
+```scss    
 @mixin unabsolute {
 	position: static;
 	top: auto;
@@ -412,7 +343,7 @@ Centers absolutely positioned items horizontally, vertically, or both at once. E
 }
 ```
 
-**CSS Output***
+**CSS Output**
 ```css
 .center-example {
    position: absolute;
@@ -432,7 +363,7 @@ Centers absolutely positioned items horizontally, vertically, or both at once. E
 }
 ```
 
-**Variables & Defaults
+**Variables & Defaults**
 ```scss
 @include absolute-center($width $height);
 ```
@@ -496,39 +427,47 @@ Centers absolutely positioned items horizontally, vertically, or both at once. E
 * FOR: Setting PNG fallbacks for SVG background images    
 * WHY: Saves time and typing and is guaranteed to work across devices    
 * NOTE 1: You still need to set the display (inline-block or block) and a height/width for the container    
-* NOTE 2: "image-url" is a helper that automatically creates a relative link to the _img folder from wherever it's called. This function is built-in to Compass. It's rare that you'll need change the base folder (_img) but it can be done in the config.rb file in the root    
+* NOTE 2: Mixin uses Compass "image-url", a helper that automatically creates a relative link to the _img folder from wherever it's called. This function is built-in to Compass. It's rare that you'll need change the base folder (_img) but it can be done in the config.rb file in the root    
 * REF: http://compass-style.org/reference/compass/helpers/urls    
 
 **Sass**
 ```scss
-@include svg(imageName);    
+.icon-example {
+   @include svg(imageName);
+}
 ```
 
-**Source**
+**CSS Output**
+```css
+.icon-example {
+   background-position: 50% 50%;
+   background-repeat: no-repeat;
+   background-image: url("../icons/imageName.png");
+   background-image: url("../icons/imageName.svg"), none;
+   background-size: cover;
+
+    // Makes sure that image scales if necessary, works for IE9
+   filter: $ms-filter;
+   -ms-filter: $ms-filter;
+}
+
+// Necessary override for some versions of
+// Android, which choke on the double bg image
+.no-svg .icon-example {
+   background-image: url("../icons/imageName.png");
+}
+```
+
+**Variables & Defaults**
 ```scss
-@mixin svg($image) {
-	// Variables
-	$path: "_icons/";
-	$svg: $path + $image + ".svg";
-	$png: $path + $image + ".png";
-	$ms-filter: "progid:DXImageTransform.Microsoft.AlphaImageLoader(src='"+ image-url($png) +"', sizingMethod='scale')";
+@include svg($image_name, $cover);
 
-	// Universal properties
-	background-position: 50% 50%;
-	background-repeat: no-repeat;
+// If cover is true, mixin will automatically add
+// conditions for image to scale correctly in IE9
+$cover: true by default;
 
-	// Fallback pattern
-	.no-svg & {
-		background-image: image-url($png);
-		// Makes sure that image scales if necessary, works for IE9
-		@include background-size(cover);
-		filter: $ms-filter;
-		-ms-filter: $ms-filter;
-	}
-	.svg & {
-		background-image: image-url($svg);
-	}
-} // svg
+// Set svg folder path in your variables file
+$svg-path: "icons/";
 ```
 
 
