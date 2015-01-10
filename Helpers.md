@@ -577,7 +577,7 @@ $svg-path: "icons/";
 
 **Hide**
 * Hides for both screenreaders and browsers       
-* REF: css-discuss.incutio.com/wiki/Screenreader_Visibility      
+* REF: http://css-discuss.incutio.com/wiki/Screenreader_Visibility      
 ```scss
 @mixin hidden { 
 	display: none; 
@@ -587,7 +587,7 @@ $svg-path: "icons/";
 
 **Hide Visually**
 * Hides only visually, but still available for screenreaders
-* REF: www.webaim.org/techniques/css/invisiblecontent/  &  j.mp/visuallyhidden     
+* REF: http://www.webaim.org/techniques/css/invisiblecontent/  &  j.mp/visuallyhidden     
 ```scss
 @mixin visuallyhidden { 
 	position: absolute !important;
@@ -598,7 +598,7 @@ $svg-path: "icons/";
 
 **Hide Visually, Accessible via Keyboard**
 * Extends the .visuallyhidden class to allow the element to be focusable when navigated to via the keyboard.      
-* REF: drupal.org/node/897638     
+* REF: http://drupal.org/node/897638     
 ```scss
 .visuallyhidden.focusable:active,
 .visuallyhidden.focusable:focus { clip: auto; height: auto; margin: 0; overflow: visible; position: static; width: auto; }
