@@ -46,7 +46,7 @@ Fills a CSS element with blank content, though you can override with whatever yo
 ```
 
 ### Pseudo
-Contains all the essential properties for making pseudo elements appear. Also includes optional parameter for adding absolute positioning, which is commonly used on pseudo elements. Also supports the common misspelling `psuedo`.
+Contains all the essential properties for making pseudo elements appear. Also includes optional parameter for absolute positioning, which is commonly used on pseudo elements. Also supports the common misspelling `psuedo`.
 
 **Sass**
 ```scss
