@@ -4,14 +4,14 @@
 Sets default properties of a responsive image, which are repetitive to write every time. Saves re-writing of multiple rules.
 
 ##### SASS
-```
+```scss
 .hero-image {
 	@include resp-img;
 }
 ```
 
 ##### CSS Output
-```
+```css
 .hero-image {
 	width: 100%;
 	max-width: 100%; 
@@ -24,7 +24,7 @@ Sets default properties of a responsive image, which are repetitive to write eve
 Fills a CSS element with blank content, though you can override with whatever you like. Mixin is optimized for filling the psuedo-clases :before, :after with blank content because they won't appear otherwise and the cross-browser character code for "blank" is tough to remember. 
 
 ##### SASS
-```
+```scss
 .element:after {
 	@include content;
 }
@@ -35,7 +35,7 @@ Fills a CSS element with blank content, though you can override with whatever yo
 ```
 
 ##### CSS Output
-```
+```css
 .element:after {
 	content: '\0020';
 }
@@ -52,7 +52,7 @@ This mixin can't send multiple transitions at once. For multiple transitions and
 
 
 ##### SASS
-```
+```scss
 .example-loaded {
 	@include trans(.5s, opacity, linear);
 }
@@ -65,7 +65,7 @@ This mixin can't send multiple transitions at once. For multiple transitions and
 ```
 
 ##### CSS Output
-```
+```css
 .example-loaded {
 	-webkit-transition-property: opacity .5s linear;
 	-moz-transition-property: opacity .5s linear;
@@ -87,7 +87,7 @@ This mixin can't send multiple transitions at once. For multiple transitions and
 ```
 
 ##### Variables & Defaults
-```
+```scss
 @include trans($time, $properties, $timing-function);
 $time: .2s;
 $property: all;  
@@ -103,7 +103,7 @@ Cross-browser mixin that makes text unselectable. Useful on button elements, par
 Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/Web/CSS/user-select): all | text | element | none (mixin default) 
 
 ##### SASS
-```
+```scss
 .example {
 	@include user-select;
 }
@@ -113,7 +113,7 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 ```
 
 ##### CSS Output
-```
+```css
 .example {
 	-webkit-user-select: none;
 	-khtml-user-select: none;
@@ -205,7 +205,7 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 * HOW: Adds a percentage of black or white to the base color    
 * REF: http://bourbon.io/docs/#tint-shade    
 * USE: @include tint(red, 40%);    
-```
+```scss
 // Add percentage of white to a color
 @function tint($color, $percent){
   @return mix(white, $color, $percent);
@@ -221,7 +221,7 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 #### Black & White    
 * FOR: Making blacks and whites when you need em    
 * JARED PLEASE ELABORATE. What does it do, exactly? Makes a white with 60% opacity?
-```
+```scss
 .background {
 	color:white(60);
 }
@@ -234,7 +234,7 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 * FOR: Zero'ing out the style on an input field (text input, radio button, etc)    
 * WHY: It's a lot to write and remember all these characteristics    
 * USE: @include input-default;    
-```
+```scss
 @mixin input-default {
 	border: 0;
 	background-color: transparent;
@@ -253,7 +253,7 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 * WHY: It's annoying to remember how these attribute work    
 * Plus CSS triangles are really flexible and awesome    
 * USE: @include triangle(right, 6px, #000, .68);    
-```
+```scss
 @mixin triangle($tri-orientation: down, $tri-width: 3px, $tri-color: #666, $mult:1) {
 	@include rotate(.1deg);
 	
@@ -290,7 +290,7 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 * WHY: It's verbose to write everytime in CSS    
 * USE: @include absolute(0 0 10px 0);     
 
-```
+```scss
 @mixin absolute($coordinates: n n n n) {
 
   $top: nth($coordinates, 1);
@@ -354,7 +354,7 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 * FOR: Truncating text with an ellipsis the CSS way    
 * WHY: It's hard to recall using this combination of attributes    
 * USE: @include ellipsis;     
-```
+```scss
 @mixin ellipsis {
 	overflow: hidden;
 	text-overflow: ellipsis;
@@ -368,7 +368,7 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 * WHY: Provides a shortcut for writing the code, which is necessarily long because selectors cannot be combined. Also a cross-browser solution.    
 * USE: @include placholder(#999, #999, #222);    
 
-```
+```scss
 @mixin placeholder($default: inherit, $hover: $default, $focus: $default){
 	// You have to declare these separately in order to work
 	&::-webkit-input-placeholder {
@@ -402,7 +402,7 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 * REF: http://compass-style.org/reference/compass/helpers/urls    
 * USE: @include svg(imageName);    
 
-```
+```scss
 @mixin svg($image) {
 	// Variables
 	$path: "_icons/";
@@ -435,7 +435,7 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 * WHY: Who wants to write this same six lines of code over and over?    
 * USE: @include fout;        
 
-```
+```scss
 @mixin fout {
 	.wf-loading & {
 		visibility: hidden;
@@ -453,7 +453,7 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 * REF: Idea originates here: http://37signals.com/svn/posts/3271-easy-retina-ready-images-using-scss    
 * USE: @include retina(image.png, 8px, 10px);    
 
-```
+```scss
 @mixin retina($image, $width, $height) {
   @media (min--moz-device-pixel-ratio: 1.1),
          (-o-min-device-pixel-ratio: 2.1/2),
@@ -474,7 +474,7 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 * REF: http://webdesignerwall.com/tutorials/css-elastic-videos    
 * USE: @include video;    
 
-```
+```scss
 @mixin video($aspect: wide) {
 
 	@if $aspect == wide or $aspect == cinema or $aspect == 16/9 {
