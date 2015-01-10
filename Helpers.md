@@ -558,44 +558,13 @@ $svg-path: "icons/";
 ```
 
 
-// ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
-//
-// Sprites	
-//
-// ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
-
-
-// Let Compass make Sprites for us
-// http://compass-style.org/help/tutorials/spriting/
-//@import "compass/utilities/sprites/base";
-
-// Make a sprite from all the images in the "_img > sprite" folder
-//$sprite-layout:horizontal;
-//$sprite-sprite-dimensions:true;
-//@import "sprite/*.png";
-//@include all-sprite-sprites;
-
-//
-// Retina Sprites 
-//
-
-// UNCOMMENT TO ENABLE RETINA SPRITES
-// Place all your retina images in retina folder
-
-// Make a sprite from all the images in the "_img > retina" folder
-// $retina-layout:horizontal;
-// @import "retina/*.png";
-// @include all-retina-sprites; 
-
-// .sprite-sprite {
-// 	@include retina($retina-sprites, 8px, 10px);		
-// }
 
 
 
 ## Paul Irish HTML5 Helpers	
 
-// Image replacement
+**Image replacement**
+```scss
 @mixin ir { 
 	display: block; 
 	text-indent: -999em; 
@@ -604,27 +573,41 @@ $svg-path: "icons/";
 	text-align: left; 
 	direction: ltr; 
 }
+```
 
-// Hide for both screenreaders and browsers
-//   css-discuss.incutio.com/wiki/Screenreader_Visibility
+**Hide**
+* Hides for both screenreaders and browsers       
+* REF: css-discuss.incutio.com/wiki/Screenreader_Visibility      
+```scss
 @mixin hidden { 
 	display: none; 
 	visibility: hidden; 
 } 
+```
 
-// Hide only visually, but have it available for screenreaders 
-//   www.webaim.org/techniques/css/invisiblecontent/  &  j.mp/visuallyhidden
+**Hide Visually**
+* Hides only visually, but still available for screenreaders
+* REF: www.webaim.org/techniques/css/invisiblecontent/  &  j.mp/visuallyhidden     
+```scss
 @mixin visuallyhidden { 
 	position: absolute !important;
 	clip: rect(1px 1px 1px 1px); /* IE6, IE7 */
 	clip: rect(1px, 1px, 1px, 1px); 
 }
+```
 
-// Extends the .visuallyhidden class to allow the element to be focusable when navigated to via the keyboard: drupal.org/node/897638
+**Hide Visually, Accessible via Keyboard**
+* Extends the .visuallyhidden class to allow the element to be focusable when navigated to via the keyboard.      
+* REF: drupal.org/node/897638     
+```scss
 .visuallyhidden.focusable:active,
 .visuallyhidden.focusable:focus { clip: auto; height: auto; margin: 0; overflow: visible; position: static; width: auto; }
+```
 
-// Hide visually and from screenreaders, but maintain layout
+**Invisible**
+* Hide visually and from screenreaders, but maintain layout       
+```scss
 @mixin invisible { 
 	visibility: hidden; 
 }
+```
