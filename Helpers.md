@@ -297,6 +297,16 @@ Accepts all [valid user-select values](https://developer.mozilla.org/en-US/docs/
 @include triangle(right, 6px, #000, .68);    
 ```
 
+**Variables & Defaults**
+```scss
+@include triangle(
+   $orientation: up, down, left, right;
+   $size: How big do you want the triangle? accepts any value;
+   $color: What color should it be?;
+   $mult: Do you want an isosceles, equilateral, or obtuse triangle (fat or skinny)? Defaults to equilateral (1), larger numbers create skinnier triangles (1.5), smaller numbers create fatter triangles (0.5); 
+);
+```
+
 **Source**
 ```scss
 @mixin triangle($tri-orientation: down, $tri-width: 3px, $tri-color: #666, $mult:1) {
